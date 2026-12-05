@@ -58,7 +58,7 @@ class MediaStoreTrashScanner(private val ctx: Context) {
                 val name = FileClassifier.displayNameOf(rawName)
                 val mimeCol = c.getString(iMime)
                 val ext = FileClassifier.extensionOf(name)
-                val uri: Uri = MediaStore.setIncludeTrashed(ContentUris.withAppendedId(base, c.getLong(iId)))
+                val uri: Uri = ContentUris.withAppendedId( base,c.getLong(iId))
                 val size = c.getLong(iSize)
                 val header = FileProbe.readHeader(ctx, uri)
                 val sig = header?.let { MagicBytes.matches(ext, it) }
